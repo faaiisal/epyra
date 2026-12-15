@@ -8,8 +8,8 @@
 
 :root {
   /* Color — semantic */
-  --background: #efefef;
-  --foreground: #232323;
+  --background: #f8f8f8;
+  --foreground: #111111;
   --card: #ffffff;
   --card-foreground: #232323;
   --popover: #ffffff;
@@ -24,6 +24,7 @@
   --dark-foreground: #efefef;
   --dark-muted: #9d9d9d;
   --dark-surface: #313131;
+  --dark-hover: #363636;
   --dark-card: #2e2e2e;
 
   /* Color — lines, logos, status */
@@ -107,6 +108,7 @@
   --color-dark-foreground: var(--dark-foreground);
   --color-dark-muted: var(--dark-muted);
   --color-dark-surface: var(--dark-surface);
+  --color-dark-hover: var(--dark-hover);
   --color-dark-card: var(--dark-card);
   --color-border: var(--border);
   --color-input: var(--input);
@@ -159,6 +161,16 @@
   --text-lead: 1rem;
   --text-lead--line-height: 1.5rem;
   --text-lead--font-weight: 500;
+
+  /* Editorial hero headline (large, medium weight, tight leading) */
+  --text-hero: min(80px, 8.4vw);
+  --text-hero--line-height: 0.98;
+  --text-hero--letter-spacing: -0.03em;
+  --text-hero--font-weight: 500;
+
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.5;
+  --text-body-lg--font-weight: 400;
 
   --text-stat: min(72px, 18vw);
   --text-stat--line-height: 1;
@@ -249,6 +261,14 @@
 
 @utility max-w-global {
   max-width: var(--container-global);
+}
+
+/* Soft layered shadow (shadcn-studio testimonial block) */
+@utility shadow-realistic {
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.04),
+    0 8px 16px rgb(0 0 0 / 0.06),
+    0 24px 48px rgb(0 0 0 / 0.08);
 }
 
 /* Hide scrollbars while keeping scroll (compare table, marquees) */

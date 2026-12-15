@@ -48,7 +48,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
           animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
           exit={{ clipPath: "inset(0% 0% 100% 0%)" }}
           transition={{ duration: 0.55, ease: [0.76, 0, 0.24, 1] }}
-          className="bg-background fixed inset-x-0 top-(--banner-height) bottom-0 z-[998] flex flex-col justify-between px-[11px] pt-[60px] pb-[12px] lg:hidden"
+          className="bg-background fixed inset-0 z-[998] flex flex-col justify-between px-[11px] pt-[96px] pb-[12px] lg:hidden"
         >
           <nav
             aria-label="Mobile"

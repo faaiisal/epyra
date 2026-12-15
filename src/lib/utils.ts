@@ -1,23 +1,9 @@
-export type ClassValue =
-  | string
-  | number
-  | false
-  | null
-  | undefined
-  | ClassValue[];
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
 
-/**
- * Join class names, dropping falsy values. Intentionally dependency-free:
- * conflicts are avoided by keeping variant maps in the primitives themselves
- * and only passing non-conflicting structural classes via `className`.
- */
-export function cn(...inputs: ClassValue[]): string {
-  const out: string[] = [];
-  const walk = (value: ClassValue) => {
-    if (!value) return;
-    if (Array.isArray(value)) value.forEach(walk);
-    else out.push(String(value));
-  };
-  inputs.forEach(walk);
-  return out.join(" ");
+export type { ClassValue };
+
+/** Standard shadcn cn(): clsx for conditionals, tailwind-merge for conflicts. */
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
 }

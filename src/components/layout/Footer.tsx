@@ -21,7 +21,7 @@ export function Footer() {
           <div className="mx-auto flex max-w-[1200px] flex-col gap-[56px] xl:flex-row xl:justify-between">
             <div className="flex flex-col items-start gap-[20px]">
               <Link href="/" aria-label="Epyra home">
-                <Logo />
+                <Logo tone="light" />
               </Link>
               <p className="text-dark-muted max-w-[28ch] text-[14px] leading-[22px] font-medium">
                 A design and engineering partner for scale-ups and enterprise

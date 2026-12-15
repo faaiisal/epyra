@@ -26,7 +26,7 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Epyra — Design and engineering partner",
+  title: "Epyra — Digital Products & Technology Services",
   description:
     "Epyra is a design and engineering partner for scale-ups and enterprise products.",
 };
@@ -45,7 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <Navbar />
-        <div id="main" className="flex min-h-full flex-1 flex-col pt-(--banner-height)">
+        <div id="main" className="flex min-h-full flex-1 flex-col">
           {children}
         </div>
         <Footer />

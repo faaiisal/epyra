@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { NAV_LINKS } from "@/data/nav";
 import { Button } from "@/components/ui/Button";
-import { useScrolledAway } from "@/lib/hooks/useScrolledAway";
 import { useSectionHeaderTheme } from "@/lib/hooks/useSectionHeaderTheme";
 import { cn } from "@/lib/utils";
 import { AnnouncementBanner } from "./AnnouncementBanner";
@@ -12,19 +11,17 @@ import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
 
 /**
- * Floating header: transparent over the canvas, auto-hides on scroll down,
- * flips to light text over dark `data-header="dark"` panels, and collapses
- * to a pill CTA + hamburger below lg with a fullscreen mobile menu.
+ * Sticky header: sits in flow under the announcement banner, sticks to the
+ * top on scroll, flips to light text over dark `data-header="dark"` panels,
+ * and collapses to a pill CTA + hamburger below lg with a fullscreen menu.
  */
 export function Navbar() {
-  const away = useScrolledAway();
   const darkTheme = useSectionHeaderTheme();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const hidden = away && !menuOpen;
+  const [stuck, setStuck] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => setStuck(window.scrollY > 36);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -37,18 +34,13 @@ export function Navbar() {
 
   return (
     <>
-      <AnnouncementBanner away={hidden} />
+      <AnnouncementBanner />
 
-      <header
-        className={cn(
-          "fixed inset-x-0 top-(--banner-height) z-[999] transition-transform duration-500 ease-smooth-in-out",
-          hidden && "-translate-y-[calc(100%+var(--banner-height))]",
-        )}
-      >
+      <header className="sticky top-0 z-[999]">
         <div
           className={cn(
             "px-global transition-colors duration-500 ease-smooth-in-out",
-            scrolled && !darkTheme && !menuOpen && "bg-card/85 backdrop-blur-md",
+            stuck && !darkTheme && !menuOpen && "bg-card/85 backdrop-blur-md",
           )}
         >
           <div
@@ -65,7 +57,7 @@ export function Navbar() {
                   darkTheme ? "text-dark-foreground" : "text-foreground",
                 )}
               >
-                <Logo />
+                <Logo tone={darkTheme && !menuOpen ? "light" : "dark"} priority />
               </Link>
 
               <nav aria-label="Primary" className="hidden items-center gap-[16px] px-[15px] py-[16px] lg:flex">
@@ -87,14 +79,14 @@ export function Navbar() {
               >
                 See our work
               </Link>
-              <Button href="/#contact" variant="brand" size="sm" arrow>
+              <Button href="/#contact" variant="card" size="sm">
                 Start a project
               </Button>
             </div>
 
             {/* Mobile: pill CTA + hamburger */}
             <div className="flex items-center gap-[var(--padding-global)] lg:hidden">
-              <Button href="/#contact" variant="brand" size="sm">
+              <Button href="/#contact" variant="card" size="sm">
                 Start a project
               </Button>
               <button

@@ -1,42 +1,99 @@
-import type { HTMLAttributes, ReactNode } from "react";
+import type { HTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 
-export type CardTone = "surface" | "dark-surface" | "muted";
-
-const TONES: Record<CardTone, string> = {
-  surface: "bg-card text-card-foreground",
-  "dark-surface": "bg-dark-surface text-dark-foreground",
-  muted: "bg-muted text-foreground",
-};
-
-interface CardProps extends HTMLAttributes<HTMLDivElement> {
-  children: ReactNode;
-  tone?: CardTone;
-  /** Overflow-hidden image treatments (service / spotlight cards). */
-  clipped?: boolean;
-}
-
 /**
- * Inner card used inside panels: 18px radius, 24px padding on md+.
+ * shadcn-style Card, remapped to Epyra tokens.
+ * API matches upstream shadcn (Card / CardHeader / CardContent / CardFooter)
+ * so components can be swapped for generated ones without call-site changes.
  */
-export function Card({
-  children,
-  tone = "surface",
-  clipped = false,
-  className,
-  ...rest
-}: CardProps) {
+function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
+      data-slot="card"
       className={cn(
-        "rounded-card px-[24px] py-[18px] md:p-[24px]",
-        clipped && "overflow-hidden",
-        TONES[tone],
+        "bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm",
         className,
       )}
-      {...rest}
-    >
-      {children}
-    </div>
+      {...props}
+    />
   );
 }
+
+function CardHeader({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div
+      data-slot="card-header"
+      className={cn(
+        "@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.padding]:pb-0",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+function CardTitle({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div
+      data-slot="card-title"
+      className={cn("leading-none font-semibold", className)}
+      {...props}
+    />
+  );
+}
+
+function CardDescription({
+  className,
+  ...props
+}: HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div
+      data-slot="card-description"
+      className={cn("text-muted-foreground text-sm", className)}
+      {...props}
+    />
+  );
+}
+
+function CardAction({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div
+      data-slot="card-action"
+      className={cn(
+        "col-start-2 row-span-2 row-start-1 self-start justify-self-end",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+function CardContent({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div
+      data-slot="card-content"
+      className={cn("px-6", className)}
+      {...props}
+    />
+  );
+}
+
+function CardFooter({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div
+      data-slot="card-footer"
+      className={cn("flex items-center px-6 [.padding]:pb-6", className)}
+      {...props}
+    />
+  );
+}
+
+export {
+  Card,
+  CardHeader,
+  CardFooter,
+  CardTitle,
+  CardAction,
+  CardDescription,
+  CardContent,
+};
