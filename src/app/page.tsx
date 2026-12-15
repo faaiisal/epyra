@@ -5,6 +5,7 @@ import { Projects } from "@/components/sections/Projects";
 import { Comparison } from "@/components/sections/Comparison";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { Team } from "@/components/sections/Team";
+import { FAQ } from "@/components/sections/FAQ";
 
 export default function Home() {
   return (
@@ -16,6 +17,7 @@ export default function Home() {
       <Comparison />
       <Testimonials />
       <Team />
+      <FAQ />
     </main>
   );
 }

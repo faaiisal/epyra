@@ -1,6 +1,6 @@
 export const HERO = {
   eyebrow: "Digital product partners.",
-  title: "Software, Design & Practical AI",
+  title: "Build. Products. Solutions.",
   description:
     "We design and build business applications, websites and AI integrations that connect your systems, support your team and lift your customers' experience.",
   primaryCta: { label: "Start a project", href: "/#contact" },
