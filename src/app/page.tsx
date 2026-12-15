@@ -1,69 +1,94 @@
-import Image from "next/image";
+import {
+  Button,
+  Card,
+  Container,
+  Panel,
+  SectionHeading,
+  Tag,
+  TagList,
+} from "@/components/ui";
 
+/**
+ * Phase 1 foundation preview — placeholder only. Real sections land in
+ * later phases; this exists so the design tokens can be verified visually.
+ */
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="flex flex-1 flex-col">
+      <Container width="hero" className="flex flex-col items-center gap-[36px] pt-section-page pb-section-md text-center">
+        <span className="inline-flex items-center gap-[10px] rounded-full bg-card px-[12px] py-[4px] text-[13px] leading-[24px] font-medium text-muted-foreground">
+          <span className="relative size-[8px] shrink-0" aria-hidden="true">
+            <span className="bg-success animate-ripple absolute inset-0 rounded-full motion-reduce:hidden" />
+            <span className="bg-success animate-ripple absolute inset-0 rounded-full [animation-delay:300ms] motion-reduce:hidden" />
+            <span className="bg-success absolute inset-0 rounded-full" />
+          </span>
+          Phase 1 — foundation preview
+        </span>
+
+        <h1 className="max-w-[12.04em] text-h1">
+          A design and engineering partner for scale-ups and enterprise products.
+        </h1>
+
+        <p className="text-lead text-muted-foreground max-w-[24.75em]">
+          Typography, color, spacing, and reusable primitives — wired as
+          tokens so every later section inherits the same system.
+        </p>
+
+        <div className="flex w-full flex-col items-center justify-center gap-[12px] md:w-auto md:flex-row md:gap-[10px]">
+          <Button href="#preview" variant="brand" size="md" arrow className="w-full md:w-auto">
+            Start a project
+          </Button>
+          <Button href="#preview" variant="secondary" size="md" arrow className="w-full md:w-auto">
+            See our work
+          </Button>
+          <Button variant="ghost" size="sm">
+            Ghost
+          </Button>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+      </Container>
+
+      <Container width="none" gutter={false} className="pb-section-md">
+        <Panel tone="dark" headerTheme className="px-global py-section-md lg:px-[90px]">
+          <div className="flex flex-col items-center gap-[32px] md:gap-[42px]">
+            <SectionHeading
+              tone="dark"
+              title="Services"
+              description="Websites, product design, and branding for startups where quality is non-negotiable."
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+            <div className="grid w-full max-w-[500px] grid-cols-1 gap-[18px] md:max-w-[1224px] md:grid-cols-2 md:gap-[24px]">
+              <Card tone="dark-surface" clipped>
+                <h3 className="text-h3">Branding</h3>
+                <p className="text-dark-muted pt-[12px]">
+                  Dark card on a dark panel — verify muted text and tag contrast.
+                </p>
+                <TagList className="pt-[24px]">
+                  <Tag>Figma</Tag>
+                  <Tag>Logo</Tag>
+                  <Tag selected>Brand portal</Tag>
+                </TagList>
+              </Card>
+              <Card tone="dark-surface" clipped>
+                <h3 className="text-h3">Product UI/UX</h3>
+                <p className="text-dark-muted pt-[12px]">
+                  Accent appears only where it is allowed: primary CTA, selected
+                  tag, focus ring, and the status dot stays semantic green.
+                </p>
+                <TagList className="pt-[24px]">
+                  <Tag>Web apps</Tag>
+                  <Tag>Design systems</Tag>
+                </TagList>
+              </Card>
+            </div>
+          </div>
+        </Panel>
+      </Container>
+
+      <Container width="hero" className="pb-section-lg text-center" id="preview">
+        <p className="text-stat tabular-nums">40+</p>
+        <p className="text-muted-foreground pt-[8px] text-[14px] leading-[22px] font-medium">
+          Projects shipped — stat style with tabular numerals.
+        </p>
+      </Container>
+    </main>
   );
 }
