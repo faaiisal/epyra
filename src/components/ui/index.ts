@@ -11,6 +11,7 @@ export { SectionHeading } from "./SectionHeading";
 export { ServiceCard } from "./ServiceCard";
 export { ServiceIllustration } from "./ServiceIllustration";
 export { StatCounter } from "./StatCounter";
+export { TeamPortrait } from "./TeamPortrait";
 export { Badge } from "./badge";
 export type { BadgeVariant } from "./badge";
 export {
