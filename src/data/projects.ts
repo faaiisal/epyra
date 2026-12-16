@@ -22,7 +22,7 @@ export const PROJECTS_INTRO = {
 export const PROJECTS: Project[] = [
   {
     slug: "repairsuite",
-    title: "RepairSuite",
+    title: "Repair Suite",
     lead: "Run your entire repair business from one place.",
     body: [
       "Tickets, inventory, invoicing, employee management and multi-branch operations — RepairSuite brings every part of your repair shop together so you ship faster and get paid sooner.",
@@ -37,7 +37,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "claud-hosting",
-    title: "Technetcloud.",
+    title: "Technet Cloud",
     lead: "Host your ideas. Build. Deploy. Manage together.",
     body: [
       "Deploy websites, web apps, containers, and AI tools from one platform. Manage your servers, security, and backups in one place.",
