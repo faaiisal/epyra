@@ -59,8 +59,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: "robin",
-    name: "Robin",
-    designation: "Team role",
+    name: "Shiblle Saik",
+    designation: "Software Engineer  QA",
     photo: "/assets/team/Robin.png",
     photoAlt: "Portrait of Robin",
   },

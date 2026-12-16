@@ -14,7 +14,7 @@ export interface Project {
 }
 
 export const PROJECTS_INTRO = {
-  title: "Project spotlights",
+  title: "Project Spotlights",
   description: "A closer look at some of the projects we've shipped and the thinking behind them.",
 } as const;
 
