@@ -6,7 +6,9 @@ export interface Testimonial {
   name: string;
   role: string;
   company: string;
-  initials: string;
+  /** Self-hosted portrait (Unsplash placeholder — replace with client photos). */
+  photo: string;
+  photoAlt: string;
 }
 
 export const TESTIMONIALS_INTRO = { title: "Testimonials" } as const;
@@ -20,7 +22,8 @@ export const TESTIMONIALS: Testimonial[] = [
     name: "Sarah Lindqvist",
     role: "VP Product",
     company: "Northwind Analytics",
-    initials: "SL",
+    photo: "/images/testimonials/sarah-lindqvist.jpg",
+    photoAlt: "Portrait of Sarah Lindqvist",
   },
   {
     id: "atlas",
@@ -30,7 +33,8 @@ export const TESTIMONIALS: Testimonial[] = [
     name: "Daniel Okafor",
     role: "Head of Digital",
     company: "Atlas Health",
-    initials: "DO",
+    photo: "/images/testimonials/daniel-okafor.jpg",
+    photoAlt: "Portrait of Daniel Okafor",
   },
   {
     id: "ledgerline",
@@ -40,7 +44,8 @@ export const TESTIMONIALS: Testimonial[] = [
     name: "Priya Raman",
     role: "CFO",
     company: "Ledgerline",
-    initials: "PR",
+    photo: "/images/testimonials/priya-raman.jpg",
+    photoAlt: "Portrait of Priya Raman",
   },
   {
     id: "forma",
@@ -50,7 +55,8 @@ export const TESTIMONIALS: Testimonial[] = [
     name: "Marco Steiner",
     role: "Founder",
     company: "Studio Forma",
-    initials: "MS",
+    photo: "/images/testimonials/marco-steiner.jpg",
+    photoAlt: "Portrait of Marco Steiner",
   },
   {
     id: "helix",
@@ -60,7 +66,8 @@ export const TESTIMONIALS: Testimonial[] = [
     name: "Elena Petrova",
     role: "CTO",
     company: "Helix Labs",
-    initials: "EP",
+    photo: "/images/testimonials/elena-petrova.jpg",
+    photoAlt: "Portrait of Elena Petrova",
   },
   {
     id: "brightcart",
@@ -70,6 +77,7 @@ export const TESTIMONIALS: Testimonial[] = [
     name: "James Whitaker",
     role: "Growth Lead",
     company: "BrightCart",
-    initials: "JW",
+    photo: "/images/testimonials/james-whitaker.jpg",
+    photoAlt: "Portrait of James Whitaker",
   },
 ];

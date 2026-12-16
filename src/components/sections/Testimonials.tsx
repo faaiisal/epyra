@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import type { Swiper as SwiperType } from "swiper";
 import { A11y, Keyboard } from "swiper/modules";
@@ -9,8 +10,6 @@ import { TESTIMONIALS, TESTIMONIALS_INTRO, type Testimonial } from "@/data/testi
 import { Panel } from "@/components/ui/Panel";
 import { Reveal } from "@/components/ui/Reveal";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
-import { TeamPortrait } from "@/components/ui/TeamPortrait";
-import { cn } from "@/lib/utils";
 
 function QuoteText({ testimonial }: { testimonial: Testimonial }) {
   const { quote, highlight } = testimonial;
@@ -25,21 +24,18 @@ function QuoteText({ testimonial }: { testimonial: Testimonial }) {
   );
 }
 
-/** Featured slide: square portrait left, bold-lead quote + author right. */
-function TestimonialSlide({
-  testimonial,
-  seed,
-}: {
-  testimonial: Testimonial;
-  seed: number;
-}) {
+/** Featured slide: square grayscale portrait left, bold-lead quote + author right. */
+function TestimonialSlide({ testimonial }: { testimonial: Testimonial }) {
   return (
     <figure className="flex flex-col items-center gap-[28px] text-center sm:flex-row sm:items-start sm:text-left md:gap-[40px]">
-      <div
-        aria-hidden="true"
-        className="size-[180px] shrink-0 overflow-hidden md:size-[224px]"
-      >
-        <TeamPortrait seed={seed} className="h-full w-full" />
+      <div className="relative size-[180px] shrink-0 overflow-hidden md:size-[224px] lg:size-[250px]">
+        <Image
+          src={testimonial.photo}
+          alt=""
+          fill
+          sizes="(max-width: 768px) 180px, (max-width: 1024px) 224px, 250px"
+          className="object-cover grayscale"
+        />
       </div>
       <div className="flex min-w-0 flex-col items-center gap-[20px] sm:items-start md:pt-[8px]">
         <blockquote className="text-muted-foreground max-w-[30ch] text-[20px] leading-[1.4] md:text-[26px]">
@@ -61,9 +57,9 @@ export function TestimonialsFallback() {
   return (
     <Panel tone="light" inset={false} className="py-section-md overflow-hidden">
       <div className="px-global md:px-[60px] lg:px-[90px]">
-        <div className="mx-auto flex w-full max-w-[880.5px] flex-col gap-[32px] md:gap-[42px]">
+        <div className="mx-auto flex w-full max-w-[1024px] flex-col gap-[32px] md:gap-[42px]">
           <h2 className="text-left">{TESTIMONIALS_INTRO.title}</h2>
-          <TestimonialSlide testimonial={TESTIMONIALS[0]} seed={0} />
+          <TestimonialSlide testimonial={TESTIMONIALS[0]} />
         </div>
       </div>
     </Panel>
@@ -93,7 +89,7 @@ export function Testimonials() {
       <Panel tone="light" inset={false} className="py-section-md overflow-hidden">
         <div className="flex flex-col gap-[32px] md:gap-[48px]">
           <div className="px-global md:px-[60px] lg:px-[90px]">
-            <Reveal className="mx-auto flex w-full max-w-[880.5px] items-center justify-between">
+            <Reveal className="mx-auto flex w-full max-w-[1024px] items-center justify-between">
               <h2 id="testimonials-heading">{TESTIMONIALS_INTRO.title}</h2>
               <div className="flex items-center gap-[8px]">
                 <button
@@ -119,18 +115,13 @@ export function Testimonials() {
           </div>
 
           <Reveal delay={0.1}>
-            <div
-              className={cn(
-                "md:[mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]",
-                "md:[-webkit-mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]",
-              )}
-            >
+            <div>
               <Swiper
                 modules={[Keyboard, A11y]}
                 keyboard={{ enabled: true, onlyInViewport: true }}
                 a11y={{ enabled: true }}
-                slidesPerView="auto"
-                spaceBetween={24}
+                slidesPerView={1}
+                spaceBetween={0}
                 speed={600}
                 onSwiper={(s) => {
                   setSwiper(s);
@@ -141,13 +132,10 @@ export function Testimonials() {
                 className="w-full overflow-visible! [--swiper-wrapper-transition-timing-function:var(--ease-power3-in-out)]"
                 aria-label="Client testimonials"
               >
-                {TESTIMONIALS.map((testimonial, i) => (
-                  <SwiperSlide
-                    key={testimonial.id}
-                    className="!h-auto !w-[calc(100%_-_2_*_var(--padding-global))] md:!w-[min(880.5px,100%_-_100px)] lg:!w-[min(880.5px,100%_-_180px)]"
-                  >
-                    <div className="px-[4px]">
-                      <TestimonialSlide testimonial={testimonial} seed={i} />
+                {TESTIMONIALS.map((testimonial) => (
+                  <SwiperSlide key={testimonial.id} className="!h-auto w-full">
+                    <div className="px-global mx-auto w-full max-w-[1024px] md:px-[60px] lg:px-[90px]">
+                      <TestimonialSlide testimonial={testimonial} />
                     </div>
                   </SwiperSlide>
                 ))}
