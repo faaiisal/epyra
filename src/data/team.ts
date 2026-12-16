@@ -1,20 +1,68 @@
+export interface TeamMemberSocial {
+  label: string;
+  href: string;
+}
+
 export interface TeamMember {
   id: string;
-  /** Placeholder label until real team data is supplied. */
   name: string;
-  /** Placeholder role until real team data is supplied. */
-  role: string;
-  /** Deterministic TeamPortrait variant seed (0–13). */
-  portrait: number;
+  /** Job title. TODO: replace placeholders with real designations. */
+  designation: string;
+  /** Team/role category, e.g. "Design" or "Engineering" (optional). */
+  teamRole?: string;
+  /** Self-hosted portrait under public/assets/team/. */
+  photo: string;
+  photoAlt: string;
+  socials?: TeamMemberSocial[];
 }
 
 /**
- * Placeholder team entries — generic labels only, no invented identities.
- * Replace name/role (and optionally portrait seeds) with real team data.
+ * Real team photos from public/assets/team/.
+ * Destinations/designations are placeholders until confirmed —
+ * add members here and the grid reflows to 3 / 4 / 3 automatically at 10.
  */
-export const TEAM_MEMBERS: TeamMember[] = Array.from({ length: 14 }, (_, i) => ({
-  id: `member-${String(i + 1).padStart(2, "0")}`,
-  name: `Team Member ${String(i + 1).padStart(2, "0")}`,
-  role: "Team role",
-  portrait: i,
-}));
+export const TEAM_MEMBERS: TeamMember[] = [
+    {
+    id: "zafree",
+    name: "Foysal Zafree",
+    designation: "Product Designer",
+    photo: "/assets/team/zafree.png",
+    photoAlt: "Portrait of zafree",
+  },
+  {
+    id: "faisal",
+    name: "Faisal Ahmed",
+    designation: "Full Stack Developer",
+    photo: "/assets/team/Faisal.png",
+    photoAlt: "Portrait of Faisal",
+  },
+    {
+    id: "tusher",
+    name: "Kaiser Ahmed Tushar",
+    designation: "Software Engineer",
+    photo: "/assets/team/Tusher.png",
+    photoAlt: "Portrait of Tusher",
+  },
+  {
+    id: "monir",
+    name: "Md Monir Hossain",
+    designation: "Senior WordPress Developer",
+    photo: "/assets/team/monir.png",
+    photoAlt: "Portrait of Nabil",
+  },
+  {
+    id: "rahad",
+    name: "Muhammad Rahad",
+    designation: "Visualizer | Motion Graphics Designer",
+    photo: "/assets/team/rahad.png",
+    photoAlt: "Portrait of Rahad",
+  },
+  {
+    id: "robin",
+    name: "Robin",
+    designation: "Team role",
+    photo: "/assets/team/Robin.png",
+    photoAlt: "Portrait of Robin",
+  },
+
+];
