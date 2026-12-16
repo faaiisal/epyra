@@ -1,10 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/data/projects";
 import { cn } from "@/lib/utils";
 import { ArrowIcon } from "./ArrowIcon";
 import { Badge } from "./badge";
 import { Card, CardContent } from "./Card";
-import { ProjectMock } from "./ProjectMock";
 
 /**
  * Editorial spotlight card: alternating image/text layout on a dark
@@ -13,9 +13,11 @@ import { ProjectMock } from "./ProjectMock";
 export function ProjectCard({
   project,
   reverse = false,
+  priority = false,
 }: {
   project: Project;
   reverse?: boolean;
+  priority?: boolean;
 }) {
   return (
     <Link
@@ -31,12 +33,22 @@ export function ProjectCard({
           reverse && "md:flex-row-reverse md:pr-[18px] md:pl-[24px]",
         )}
       >
-        {/* Image */}
-        <div className="relative aspect-[497/399] w-full shrink-0 overflow-hidden rounded-[20px] md:aspect-auto md:min-h-[399px] md:w-[49.7%] md:self-stretch">
+        {/* Image — black & white treatment with a subtle dark gradient overlay */}
+        <div className="relative aspect-[497/399] w-full shrink-0 overflow-hidden rounded-[20px] bg-dark md:aspect-auto md:min-h-[399px] md:w-[49.7%] md:self-stretch">
           <div className="absolute inset-0 transition-transform duration-500 ease-power3-in-out group-hover:scale-[1.02] motion-reduce:transform-none">
-            <ProjectMock variant={project.mock} />
+            <Image
+              src={project.image}
+              alt={project.imageAlt}
+              fill
+              priority={priority}
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover object-top grayscale"
+            />
           </div>
-          <span className="sr-only">Preview mock for {project.title}</span>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-black/5 to-transparent"
+          />
         </div>
 
         {/* Text */}

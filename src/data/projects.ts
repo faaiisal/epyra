@@ -9,8 +9,9 @@ export interface Project {
   categories: string[];
   /** Solid capability badges (bg-dark on the reference). */
   capabilities: string[];
-  /** Abstract mock variant key. */
-  mock: "analytics" | "health" | "fintech" | "studio";
+  /** Self-hosted spotlight image under public/assets/project/. */
+  image: string;
+  imageAlt: string;
 }
 
 export const PROJECTS_INTRO = {
@@ -20,55 +21,60 @@ export const PROJECTS_INTRO = {
 
 export const PROJECTS: Project[] = [
   {
-    slug: "northwind-analytics",
-    title: "Northwind Analytics",
-    lead: "A real-time analytics platform, designed and built from scratch in ten weeks.",
+    slug: "repairsuite",
+    title: "RepairSuite",
+    lead: "Run your entire repair business from one place.",
     body: [
-      "Onboarding, live dashboards and role-based workspaces for product teams — designed around one idea: answers in seconds, not exports.",
+      "Tickets, inventory, invoicing, employee management and multi-branch operations — RepairSuite brings every part of your repair shop together so you ship faster and get paid sooner.",
       "Custom charting components, saved views and alerting connect the product to the data warehouse, automated end to end. A lightweight admin panel lets the team manage tenants and plans without engineering tickets.",
       "Launched with 8,000+ active workspaces and scaled in anticipation of 10× growth.",
     ],
-    categories: ["B2B", "SaaS"],
-    capabilities: ["Product UI/UX", "Product Eng", "Design System"],
-    mock: "analytics",
+    categories: ["Multi-branch ready", "SaaS"], 
+    capabilities: ["Real-time analytics", "Employee management", "Design System"],
+    image: "/assets/project/preject-img-01.webp",
+    imageAlt: "RepairSuite interface preview",
+
   },
   {
-    slug: "atlas-health",
-    title: "Atlas Health",
-    lead: "A patient companion app, designed and validated with clinicians in eight weeks.",
+    slug: "claud-hosting",
+    title: "Technetcloud.",
+    lead: "Host your ideas. Build. Deploy. Manage together.",
     body: [
-      "Booking, reminders and record access for everyday care — flows tested with real patients, built to WCAG AA from the first wireframe.",
-      "Warm visual language, large touch targets and offline-first sync make the app usable on the busiest ward round or the quietest kitchen table.",
-      "Adopted by 40+ clinics in its first year, with satisfaction scores above 4.8 out of 5.",
+      "Deploy websites, web apps, containers, and AI tools from one platform. Manage your servers, security, and backups in one place.",
+      "What do you want to host? Pick what you’re building. Bring your sites, applications, and workflows into one hosting environment.",
+      "Choose how you want to host, A managed server for your next project, or a conversation about your existing infrastructure.",
     ],
-    categories: ["Healthcare", "B2C"],
+    categories: ["Hosting", "Cloud", "On-Click Deploy "],
     capabilities: ["Product UI/UX", "Product Eng", "Accessibility"],
-    mock: "health",
+    image: "/assets/project/preject-img-02.webp",
+    imageAlt: "Technetcloud interface preview",
   },
   {
-    slug: "ledgerline",
-    title: "Ledgerline",
-    lead: "A treasury dashboard for finance teams, designed and shipped in twelve weeks.",
+    slug: "vision-labs",
+    title: "Reignite Labs",
+    lead: "Your Vision Engineered to Perfection",
     body: [
-      "Cash positions, approvals and audit trails in one calm view — dense data, presented so a CFO can find the number in under ten seconds.",
+      "Reignite Labs transforms ideas into scalable software solutions, specializing in cutting-edge technologies across a broad spectrum of industries.",
       "Bank integrations stream balances in near real time; approval chains and document vaults keep every action traceable.",
       "Now processes over $500M in annual volume for mid-market finance teams.",
     ],
-    categories: ["Fintech", "B2B"],
+    categories: ["Reignite Labs", "B2B"],
     capabilities: ["Product UI/UX", "Product Eng", "Motion", "Landing Page"],
-    mock: "fintech",
+    image: "/assets/project/preject-img-03.webp",
+    imageAlt: "Reignite Labs interface preview",
   },
   {
     slug: "studio-forma",
-    title: "Studio Forma",
-    lead: "A portfolio and booking site for an architecture studio, designed in five weeks.",
+    title: "Studio Space",
+    lead: "Industrial Lofts Built for Creative Production.",
     body: [
-      "Project galleries, journal entries and a consultation flow — an editorial layout that lets the work carry the page.",
-      "Custom page transitions and scroll choreography keep the reading experience fluid without slowing the content down.",
-      "Enquiries doubled within a quarter of launch, almost entirely from organic search.",
+      "North-facing windows, 18ft clear height, and STC 55+ isolation for flawless production.",
+      "Curated soundstages, cycloramas, and daylight lofts verified for electrical Camlock specs and acoustics.",
+      "How Booking Works From discovery to call sheet in four deliberate steps.",
     ],
     categories: ["Creative", "B2C"],
     capabilities: ["Branding", "Landing Page", "Motion"],
-    mock: "studio",
+    image: "/assets/project/preject-img-04.webp",
+    imageAlt: "Studio Space interface preview",
   },
 ];

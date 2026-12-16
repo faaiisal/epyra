@@ -24,7 +24,7 @@ export function Projects() {
           <div className="mx-auto flex w-full max-w-[1042px] flex-col gap-[24px]">
             {PROJECTS.map((project, i) => (
               <Reveal key={project.slug} delay={i * 0.08}>
-                <ProjectCard project={project} reverse={i % 2 === 1} />
+                <ProjectCard project={project} reverse={i % 2 === 1} priority={i === 0} />
               </Reveal>
             ))}
           </div>
