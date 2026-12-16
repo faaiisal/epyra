@@ -3,7 +3,7 @@ import { Services } from "@/components/sections/Services";
 import { Statistics } from "@/components/sections/Statistics";
 import { Projects } from "@/components/sections/Projects";
 import { Comparison } from "@/components/sections/Comparison";
-import { Testimonials } from "@/components/sections/Testimonials";
+import { Testimonials } from "@/components/sections/TestimonialsLoader";
 import { Team } from "@/components/sections/Team";
 import { FAQ } from "@/components/sections/FAQ";
 import { Contact } from "@/components/sections/Contact";
