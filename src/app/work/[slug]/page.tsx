@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PROJECTS } from "@/data/projects";
@@ -45,6 +46,20 @@ export default async function CaseStudyPage({
         </Link>
         <h1 className="text-h1">{project.title}</h1>
         <p className="text-lead text-muted-foreground max-w-[34ch]">{project.lead}</p>
+        <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[20px] bg-muted">
+          <Image
+            src={project.image}
+            alt={project.imageAlt}
+            fill
+            priority
+            sizes="(max-width: 1024px) 100vw, 1078px"
+            className="object-cover object-top grayscale"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-black/5 to-transparent"
+          />
+        </div>
         <div className="flex flex-col gap-[20px]">
           {project.body.map((paragraph) => (
             <p key={paragraph.slice(0, 24)} className="text-muted-foreground max-w-[62ch] text-[16px] leading-[1.6]">

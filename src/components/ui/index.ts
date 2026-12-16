@@ -24,5 +24,4 @@ export {
   CardContent,
 } from "./Card";
 export { ProjectCard } from "./ProjectCard";
-export { ProjectMock } from "./ProjectMock";
 export { Tag, TagList } from "./Tag";
