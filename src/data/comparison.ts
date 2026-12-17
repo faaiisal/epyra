@@ -1,6 +1,6 @@
 export interface ComparisonRow {
   label: string;
-  /** [Epyra, In-house hire, Freelancers] */
+  /** [Logic Unite, In-house hire, Freelancers] */
   cells: [string, string, string];
 }
 

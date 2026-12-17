@@ -8,8 +8,8 @@ export const FAQS_INTRO = { title: "FAQs" } as const;
 
 export const FAQS: Faq[] = [
   {
-    id: "why-epyra",
-    question: "Why Epyra?",
+    id: "why-logic-unite",
+    question: "Why Logic Unite?",
     answer:
       "Most agencies hand you off to juniors, or split design and engineering across different vendors. We keep one senior, multidisciplinary team on your product from first sketch to production — so nothing gets lost in translation and you never coordinate between separate suppliers.",
   },

@@ -17,7 +17,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: "northwind",
     quote:
-      "Epyra shipped our analytics platform in a single quarter. The dashboards feel effortless, and our customers keep telling us the product finally makes sense.",
+      "Logic Unite shipped our analytics platform in a single quarter. The dashboards feel effortless, and our customers keep telling us the product finally makes sense.",
     highlight: "finally makes sense",
     name: "Sarah Lindqvist",
     role: "VP Product",
@@ -28,7 +28,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: "atlas",
     quote:
-      "Working with Epyra changed how our clinics roll out software. Accessible by default, fast in review cycles, and the app patients actually open every day.",
+      "Working with Logic Unite changed how our clinics roll out software. Accessible by default, fast in review cycles, and the app patients actually open every day.",
     highlight: "the app patients actually open every day",
     name: "Daniel Okafor",
     role: "Head of Digital",
@@ -61,7 +61,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: "helix",
     quote:
-      "Senior people, no hand-offs, no surprises. Epyra slots into our rituals and ships at a pace our internal roadmap hadn't seen in years.",
+      "Senior people, no hand-offs, no surprises. Logic Unite slots into our rituals and ships at a pace our internal roadmap hadn't seen in years.",
     highlight: "no hand-offs, no surprises",
     name: "Elena Petrova",
     role: "CTO",
@@ -72,7 +72,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: "brightcart",
     quote:
-      "Conversion is up across every funnel we touched together. The landing pages Epyra built consistently outperform anything we had before.",
+      "Conversion is up across every funnel we touched together. The landing pages Logic Unite built consistently outperform anything we had before.",
     highlight: "outperform anything we had before",
     name: "James Whitaker",
     role: "Growth Lead",

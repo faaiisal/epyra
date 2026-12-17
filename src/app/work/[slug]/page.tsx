@@ -20,7 +20,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = PROJECTS.find((p) => p.slug === slug);
   return {
-    title: project ? `${project.title} — Epyra` : "Case study — Epyra",
+    title: project ? `${project.title} — Logic Unite` : "Case study — Logic Unite",
     description: project?.lead,
   };
 }

@@ -51,7 +51,7 @@ export function Navbar() {
             <div className="flex items-center gap-[2px]">
               <Link
                 href="/"
-                aria-label="Epyra home"
+                aria-label="Logic Unite home"
                 className={cn(
                   "transition-colors duration-500",
                   darkTheme ? "text-dark-foreground" : "text-foreground",
