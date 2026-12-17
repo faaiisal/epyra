@@ -13,11 +13,12 @@ import { cn } from "@/lib/utils";
 
 const INITIAL_STATE: ContactFormState = { status: "idle" };
 
+// 16px on mobile prevents iOS Safari auto-zoom on focus; desktop keeps 15px.
 const fieldClass =
-  "h-[44px] rounded-[6px] border-border bg-background px-[14px] text-[15px] shadow-none placeholder:text-muted-foreground/80";
+  "h-[44px] rounded-[6px] border-border bg-background px-[14px] text-base shadow-none placeholder:text-muted-foreground/80 md:text-[15px]";
 
 const selectClass =
-  "h-[44px] w-full cursor-pointer appearance-none rounded-[6px] border border-border bg-background px-[14px] pr-[40px] text-[15px] shadow-none transition-[color,box-shadow,border-color] outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20";
+  "h-[44px] w-full cursor-pointer appearance-none rounded-[6px] border border-border bg-background px-[14px] pr-[40px] text-base shadow-none transition-[color,box-shadow,border-color] outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 md:text-[15px]";
 
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
@@ -181,7 +182,7 @@ export function ContactForm() {
           defaultValue={values.message}
           aria-invalid={Boolean(errors.message) || undefined}
           aria-describedby={errors.message ? "contact-message-error" : "contact-privacy-note"}
-          className="min-h-[150px] rounded-[6px] border-border bg-background px-[14px] py-[12px] text-[15px] shadow-none"
+          className="min-h-[150px] rounded-[6px] border-border bg-background px-[14px] py-[12px] text-base shadow-none md:text-[15px]"
         />
         <FieldError id="contact-message-error" message={errors.message} />
       </div>

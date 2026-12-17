@@ -12,7 +12,7 @@ export function Products() {
   const liveProducts = PRODUCTS.filter((p) => p.status === "live");
 
   return (
-    <section id="products" aria-labelledby="products-heading" className="relative z-0 scroll-mt-[120px]">
+    <section id="products" aria-labelledby="products-heading" className="relative z-0 scroll-mt-header">
       <Container width="global" className="py-section-md">
         <div className="flex flex-col items-center gap-[32px] md:gap-[42px]">
           <Reveal className="flex flex-col items-center gap-[12px] text-center">

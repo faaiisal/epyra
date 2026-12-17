@@ -10,7 +10,7 @@ import { ProjectCard } from "@/components/ui/ProjectCard";
  */
 export function Projects() {
   return (
-    <section id="work" aria-labelledby="projects-heading" className="relative z-0">
+    <section id="work" aria-labelledby="projects-heading" className="relative z-0 scroll-mt-header">
       <Panel tone="dark" headerTheme className="px-global py-section-md lg:px-[90px]">
         <div className="flex flex-col items-center gap-[32px] md:gap-[42px]">
           <Reveal>

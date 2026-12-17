@@ -57,6 +57,7 @@
   --padding-section-lg: 3.5rem;
   --padding-section-page: 7rem;
   --banner-height: 36px;
+  --header-offset: 120px;
   --zoom: 1;
   --radius: 0.625rem;
 
@@ -214,6 +215,11 @@
 /* ---------------------------------------------------------------------------
    Custom utilities (globals: px-global, py-section-md, …)
 --------------------------------------------------------------------------- */
+
+/* Anchor offset so targets clear the sticky header */
+@utility scroll-mt-header {
+  scroll-margin-top: var(--header-offset);
+}
 
 @utility px-global {
   padding-inline: var(--padding-global);

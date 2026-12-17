@@ -5,8 +5,8 @@ export interface NavLink {
 
 /** Primary navigation (targets land as sections/routes are built). */
 export const NAV_LINKS: NavLink[] = [
-  { label: "Work", href: "/#work" },
   { label: "Services", href: "/#services" },
+  { label: "Work", href: "/#work" },
   { label: "Products", href: "/#products" },
   { label: "Team", href: "/#team" },
   { label: "Contact", href: "/#contact" },

@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
  */
 export function Services() {
   return (
-    <section id="services" aria-labelledby="services-heading" className="relative z-0">
+    <section id="services" aria-labelledby="services-heading" className="relative z-0 scroll-mt-header">
       <Panel tone="dark" headerTheme className="px-global py-section-md lg:px-[90px]">
         <div className="flex flex-col items-center gap-[32px] md:gap-[42px]">
           <Reveal>

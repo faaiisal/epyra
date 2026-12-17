@@ -56,7 +56,7 @@ function placementFor(index: number, total: number): string {
  */
 export function Team() {
   return (
-    <section id="team" aria-labelledby="team-heading" className="relative z-0">
+    <section id="team" aria-labelledby="team-heading" className="relative z-0 scroll-mt-header">
       <Container width="global" className="py-section-md">
         <div className="flex flex-col items-center gap-[32px] text-center md:gap-[42px]">
           <Reveal className="flex flex-col items-center gap-[16px]">

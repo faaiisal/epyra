@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
  */
 export function Comparison() {
   return (
-    <section id="compare" aria-labelledby="compare-heading" className="relative z-0">
+    <section id="compare" aria-labelledby="compare-heading" className="relative z-0 scroll-mt-header">
       <Container width="global" className="py-section-md">
         <div className="flex flex-col gap-[56px] md:gap-[80px]">
           <Reveal>

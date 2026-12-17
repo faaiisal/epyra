@@ -31,7 +31,7 @@ export function FAQ() {
   };
 
   return (
-    <section id="faqs" aria-labelledby="faqs-heading" className="relative z-0">
+    <section id="faqs" aria-labelledby="faqs-heading" className="relative z-0 scroll-mt-header">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}

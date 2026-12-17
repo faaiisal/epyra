@@ -10,7 +10,7 @@ import { ContactForm } from "./ContactForm";
  */
 export function Contact() {
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="relative z-0 scroll-mt-[120px]">
+    <section id="contact" aria-labelledby="contact-heading" className="relative z-0 scroll-mt-header">
       <Container width="global" className="py-section-lg">
         <div className="grid grid-cols-1 items-start gap-[48px] lg:grid-cols-2 lg:gap-[64px]">
           {/* Left: pitch + details */}

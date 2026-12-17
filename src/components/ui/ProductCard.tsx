@@ -53,7 +53,7 @@ export function ProductCard({ product }: { product: Product }) {
             <h3 className="truncate text-[18px] leading-[22px] font-bold text-foreground">
               {product.title}
             </h3>
-            <p className="truncate text-[13px] leading-[18px] font-medium text-muted-foreground">
+            <p className="w-full min-w-0 truncate text-[13px] leading-[18px] font-medium text-muted-foreground">
               {product.description}
             </p>
           </div>

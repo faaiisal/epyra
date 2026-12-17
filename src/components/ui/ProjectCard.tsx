@@ -22,7 +22,6 @@ export function ProjectCard({
   return (
     <Link
       href={`/work/${project.slug}`}
-      data-cursor="View"
       aria-label={`View the ${project.title} case study`}
       className="group block rounded-[38px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
     >

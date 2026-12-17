@@ -85,7 +85,7 @@ export function Testimonials() {
     "inline-flex size-[44px] cursor-pointer items-center justify-center bg-background text-foreground transition-[opacity,background-color,color] duration-300 ease-power3-in-out hover:bg-foreground hover:text-background disabled:pointer-events-none disabled:opacity-35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
   return (
-    <section id="testimonials" aria-labelledby="testimonials-heading" className="relative z-0">
+    <section id="testimonials" aria-labelledby="testimonials-heading" className="relative z-0 scroll-mt-header">
       <Panel tone="light" inset={false} className="py-section-md overflow-hidden">
         <div className="flex flex-col gap-[32px] md:gap-[48px]">
           <div className="px-global md:px-[60px] lg:px-[90px]">

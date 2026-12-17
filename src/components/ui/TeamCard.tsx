@@ -26,10 +26,10 @@ export function TeamCard({ member }: { member: TeamMember }) {
         )}
       >
         <div className="flex min-w-0 flex-col items-start gap-[2px] text-left">
-          <h3 className="truncate text-[16px] leading-[20px] font-bold text-foreground">
+          <h3 className="w-full min-w-0 truncate text-[16px] leading-[20px] font-bold text-foreground">
             {member.name}
           </h3>
-          <p className="truncate text-[13px] leading-[18px] font-medium text-muted-foreground">
+          <p className="w-full min-w-0 truncate text-[13px] leading-[18px] font-medium text-muted-foreground">
             {member.teamRole ? `${member.teamRole} · ${member.designation}` : member.designation}
           </p>
         </div>

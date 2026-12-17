@@ -11,7 +11,8 @@ export function AnnouncementBanner() {
       href="/#contact"
       className="group bg-dark text-dark-foreground relative z-[1000] flex h-(--banner-height) items-center justify-center gap-[6px] px-global text-[13px] leading-[18px] font-semibold"
     >
-      <span className="truncate">Get your product audited — free, no strings attached</span>
+      <span className="truncate sm:hidden">Get your product audited — free</span>
+      <span className="hidden truncate sm:inline">Get your product audited — free, no strings attached</span>
       <ArrowIcon className="size-[14px] shrink-0 transition-transform duration-300 ease-power3-in-out group-hover:translate-x-[3px]" />
     </Link>
   );
