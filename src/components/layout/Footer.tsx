@@ -20,7 +20,7 @@ export function Footer() {
         <div className="px-[24px] md:px-[48px]">
           <div className="mx-auto flex max-w-[1200px] flex-col gap-[56px] xl:flex-row xl:justify-between">
             <div className="flex flex-col items-start gap-[20px]">
-              <Link href="/" aria-label="Epyra home">
+              <Link href="/" aria-label="Logic Unite home">
                 <Logo tone="light" />
               </Link>
               <p className="text-dark-muted max-w-[28ch] text-[14px] leading-[22px] font-medium">
@@ -34,7 +34,7 @@ export function Footer() {
                     href={href}
                     target="_blank"
                     rel="noreferrer noopener"
-                    aria-label={`Epyra on ${label} (opens in new tab)`}
+                    aria-label={`Logic Unite on ${label} (opens in new tab)`}
                     className="bg-dark-surface text-dark-foreground hover:bg-brand inline-flex items-center gap-[6px] rounded-full px-[14px] py-[8px] text-[13px] leading-[18px] font-bold transition-colors duration-300 ease-power3-in-out"
                   >
                     {label}
@@ -74,7 +74,7 @@ export function Footer() {
         <div className="px-[24px] md:px-[48px]">
           <div className="border-dark-surface mx-auto mt-[56px] flex max-w-[1200px] flex-wrap items-center justify-between gap-[12px] border-t py-[20px]">
             <p className="text-dark-muted text-[13px] leading-[18px] font-medium">
-              © 2026 Epyra. All rights reserved.
+              © 2026 Logic Unite. All rights reserved.
             </p>
             <p className="text-dark-muted text-[13px] leading-[18px] font-medium">
               Designed &amp; built in-house
@@ -84,9 +84,9 @@ export function Footer() {
 
         <p
           aria-hidden="true"
-          className="text-dark-surface pointer-events-none -mb-[0.22em] text-center text-[22vw] leading-none font-bold tracking-[-0.05em] select-none"
+          className="text-dark-surface pointer-events-none -mb-[0.3em] text-center text-[21vw] leading-[0.85] font-bold tracking-[-0.04em] whitespace-nowrap select-none"
         >
-          epyra
+          logic unite
         </p>
       </div>
     </footer>

@@ -21,7 +21,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const product = PRODUCTS.find((p) => p.slug === slug);
   return {
-    title: product ? `${product.title} — Epyra Products` : "Product — Epyra",
+    title: product ? `${product.title} — Logic Unite Products` : "Product — Logic Unite",
     description: product?.description,
   };
 }

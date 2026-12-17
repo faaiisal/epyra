@@ -26,9 +26,9 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Epyra — Digital Products & Technology Services",
+  title: "Logic Unite Limited — Digital Products & Technology Services",
   description:
-    "Epyra is a design and engineering partner for scale-ups and enterprise products.",
+    "Logic Unite Limited is a design and engineering partner for scale-ups and enterprise products.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -1,11 +1,11 @@
-import Image from "next/image";
 import { COMPARISON_COLUMNS, COMPARISON_INTRO, COMPARISON_ROWS } from "@/data/comparison";
+import { Logo } from "@/components/layout/Logo";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { cn } from "@/lib/utils";
 
 /**
- * "How we compare" — semantic comparison table with the Epyra column
+ * "How we compare" — semantic comparison table with the Logic Unite column
  * highlighted as a white card. Scrolls horizontally on small screens.
  */
 export function Comparison() {
@@ -25,7 +25,7 @@ export function Comparison() {
                 <div className="px-(--padding-global)">
                   <table className="w-full min-w-[856px] table-fixed border-separate border-spacing-0">
                     <caption className="sr-only">
-                      Epyra compared with hiring in-house or engaging freelancers
+                      Logic Unite compared with hiring in-house or engaging freelancers
                     </caption>
                     <thead>
                       <tr>
@@ -34,14 +34,8 @@ export function Comparison() {
                           scope="col"
                           className="bg-card border-divider h-[82px] rounded-t-[32px] border-x border-t px-[16px] py-[14px] text-center align-middle"
                         >
-                          <span className="flex items-center justify-center gap-[4px]">
-                            <Image
-                              src="/Brand/epyra-dark-logo.png"
-                              alt="Epyra"
-                              width={1732}
-                              height={468}
-                              className="h-[22px] w-auto"
-                            />
+                          <span className="flex items-center justify-center">
+                            <Logo tone="dark" />
                           </span>
                         </th>
                         {COMPARISON_COLUMNS.map((column) => (

@@ -18,7 +18,7 @@ interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 }
 
 /**
- * shadcn-style Badge, remapped to Epyra tokens.
+ * shadcn-style Badge, remapped to Logic Unite tokens.
  * `muted` vs `solid` reproduce the reference's two tag weights on dark cards.
  */
 function Badge({ className, variant = "default", ...props }: BadgeProps) {

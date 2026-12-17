@@ -2,7 +2,7 @@ import type { HTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * shadcn-style Card, remapped to Epyra tokens.
+ * shadcn-style Card, remapped to Logic Unite tokens.
  * API matches upstream shadcn (Card / CardHeader / CardContent / CardFooter)
  * so components can be swapped for generated ones without call-site changes.
  */

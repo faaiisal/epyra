@@ -20,7 +20,7 @@ type Testimonial = {
 const TESTIMONIALS: Testimonial[] = [
   {
     quote:
-      'Epyra shipped our analytics platform in a single quarter. The dashboards feel effortless — our customers say the product finally makes sense.',
+      'Logic Unite shipped our analytics platform in a single quarter. The dashboards feel effortless — our customers say the product finally makes sense.',
     name: 'Sarah Lindqvist',
     role: 'VP Product, Northwind Analytics',
     initials: 'SL'
