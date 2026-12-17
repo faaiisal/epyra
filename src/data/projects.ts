@@ -31,7 +31,7 @@ export const PROJECTS: Project[] = [
     ],
     categories: ["Multi-branch ready", "SaaS"], 
     capabilities: ["Real-time analytics", "Employee management", "Design System"],
-    image: "/assets/project/preject-img-01.webp",
+    image: "/assets/project/project-img-01.webp",
     imageAlt: "RepairSuite interface preview",
 
   },
@@ -46,7 +46,7 @@ export const PROJECTS: Project[] = [
     ],
     categories: ["Hosting", "Cloud", "On-Click Deploy "],
     capabilities: ["Product UI/UX", "Product Eng", "Accessibility"],
-    image: "/assets/project/preject-img-02.webp",
+    image: "/assets/project/project-img-02.webp",
     imageAlt: "Technetcloud interface preview",
   },
   {
@@ -60,7 +60,7 @@ export const PROJECTS: Project[] = [
     ],
     categories: ["Reignite Labs", "B2B"],
     capabilities: ["Product UI/UX", "Product Eng", "Motion", "Landing Page"],
-    image: "/assets/project/preject-img-03.webp",
+    image: "/assets/project/project-img-03.webp",
     imageAlt: "Reignite Labs interface preview",
   },
   {
@@ -74,7 +74,7 @@ export const PROJECTS: Project[] = [
     ],
     categories: ["Creative", "B2C"],
     capabilities: ["Branding", "Landing Page", "Motion"],
-    image: "/assets/project/preject-img-04.webp",
+    image: "/assets/project/project-img-04.webp",
     imageAlt: "Studio Space interface preview",
   },
 ];

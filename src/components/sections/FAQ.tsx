@@ -6,6 +6,7 @@ import { useState } from "react";
 import { FAQS, FAQS_INTRO } from "@/data/faqs";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
+import { useHasMounted } from "@/hooks/useHasMounted";
 import { cn } from "@/lib/utils";
 
 /**
@@ -16,6 +17,8 @@ import { cn } from "@/lib/utils";
 export function FAQ() {
   const [openId, setOpenId] = useState<string | null>(FAQS[0]?.id ?? null);
   const reduce = useReducedMotion();
+  const hasMounted = useHasMounted();
+  const reduceMotion = hasMounted && reduce;
 
   const faqSchema = {
     "@context": "https://schema.org",
@@ -82,9 +85,9 @@ export function FAQ() {
                           id={panelId}
                           role="region"
                           aria-labelledby={buttonId}
-                          initial={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
-                          animate={reduce ? { opacity: 1 } : { height: "auto", opacity: 1 }}
-                          exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                          initial={reduceMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                          animate={reduceMotion ? { opacity: 1 } : { height: "auto", opacity: 1 }}
+                          exit={reduceMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
                           transition={{ duration: 0.35, ease: [0.76, 0, 0.24, 1] }}
                           className="overflow-hidden"
                         >
