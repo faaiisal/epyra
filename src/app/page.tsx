@@ -3,6 +3,7 @@ import { Services } from "@/components/sections/Services";
 import { Statistics } from "@/components/sections/Statistics";
 import { Projects } from "@/components/sections/Projects";
 import { Comparison } from "@/components/sections/Comparison";
+import { Products } from "@/components/sections/Products";
 import { Testimonials } from "@/components/sections/TestimonialsLoader";
 import { Team } from "@/components/sections/Team";
 import { FAQ } from "@/components/sections/FAQ";
@@ -16,6 +17,7 @@ export default function Home() {
       <Statistics />
       <Projects />
       <Comparison />
+      <Products />
       <Testimonials />
       <Team />
       <FAQ />
