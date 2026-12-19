@@ -22,33 +22,40 @@ export interface TeamMember {
  * add members here and the grid reflows to 3 / 4 / 3 automatically at 10.
  */
 export const TEAM_MEMBERS: TeamMember[] = [
-    {
-    id: "zafree",
-    name: "Foysal Zafree",
-    designation: "Product Designer",
-    photo: "/assets/team/zafree.png",
-    photoAlt: "Portrait of zafree",
+  {
+    id: "shoykat",
+    name: "Md. Shorawordi Khan",
+    designation: "Chief Executive Officer",
+    photo: "/assets/team/shoykat.png",
+    photoAlt: "Portrait of shoykat",
+  },
+  {
+    id: "munna",
+    name: "Mamunur Rashid",
+    designation: "Chief Marketing Officer",
+    photo: "/assets/team/mrm.png",
+    photoAlt: "Portrait of munna",
+  },
+  {
+    id: "tushar",
+    name: "Kaiser Ahmed Tushar",
+    designation: "Chief Technical Officer",
+    photo: "/assets/team/Tushar.png",
+    photoAlt: "Portrait of Tushar",
   },
   {
     id: "faisal",
     name: "Faisal Ahmed",
-    designation: "Full Stack Developer",
+    designation: "Frontend Team Lead",
     photo: "/assets/team/Faisal.png",
     photoAlt: "Portrait of Faisal",
-  },
-    {
-    id: "tusher",
-    name: "Kaiser Ahmed Tushar",
-    designation: "Software Engineer",
-    photo: "/assets/team/Tusher.png",
-    photoAlt: "Portrait of Tusher",
   },
   {
     id: "monir",
     name: "Md Monir Hossain",
-    designation: "Senior WordPress Developer",
+    designation: "Backend Team Lead",
     photo: "/assets/team/monir.png",
-    photoAlt: "Portrait of Nabil",
+    photoAlt: "Portrait of Monir",
   },
   {
     id: "rahad",
@@ -58,11 +65,25 @@ export const TEAM_MEMBERS: TeamMember[] = [
     photoAlt: "Portrait of Rahad",
   },
   {
-    id: "robin",
-    name: "Shiblle Saik",
-    designation: "Software Engineer  QA",
-    photo: "/assets/team/Robin.png",
-    photoAlt: "Portrait of Robin",
+    id: "ismail",
+    name: "MD. Ismail Hosen",
+    designation: "Mobile App Development Lead",
+    photo: "/assets/team/ismail.png",
+    photoAlt: "Portrait of ismail",
+  },
+  {
+    id: "sadik",
+    name: "Md. Shiblee Sadik",
+    designation: "SQA Automation Lead",
+    photo: "/assets/team/sadik.png",
+    photoAlt: "Portrait of sadik",
+  },
+  {
+    id: "saiful",
+    name: "MD. SAIFUL ISLAM",
+    designation: "DevOps Lead",
+    photo: "/assets/team/saif.png",
+    photoAlt: "Portrait of saiful",
   },
 
 ];

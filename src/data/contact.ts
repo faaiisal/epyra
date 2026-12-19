@@ -10,9 +10,9 @@ export const CONTACT = {
   description:
     "A new product, an existing system or a stubborn everyday workflow — tell us the problem and who it affects, and we'll come back with a point of view.",
   /** TODO: replace with the real contact email. */
-  email: "hello@logicunite.example",
+  email: "contact@logicunitebd.com",
   /** TODO: replace with the real office address lines. */
-  addressLines: ["Your city", "Your country"],
+  addressLines: ["Dhaka", "Bangladesh"],
   formTitle: "Tell us a little about it.",
   privacyNote: "We'll use these details to respond to your enquiry. Read our",
   privacyLinkLabel: "privacy notice.",
@@ -25,6 +25,9 @@ export const CONTACT_SERVICES = [
   "Brand identity",
   "Landing page",
   "Full website",
+  "SAAS",
+  "AI & ML",
+  "UI/UX Design",
   "Something else",
 ] as const;
 

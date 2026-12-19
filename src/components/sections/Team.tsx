@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 /** Desktop rows on a 12-col grid: 3 (span 4) / 4 (span 3) / 3 (span 4). */
 const ROW_PATTERN = [
   { size: 3, span: 4 },
-  { size: 4, span: 3 },
+  { size: 3, span: 4 },
   { size: 3, span: 4 },
 ] as const;
 
