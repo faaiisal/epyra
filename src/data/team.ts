@@ -60,7 +60,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: "rahad",
     name: "Muhammad Rahad",
-    designation: "Visualizer | Motion Graphics Designer",
+    designation: "Creative Team Lead",
     photo: "/assets/team/rahad.png",
     photoAlt: "Portrait of Rahad",
   },
@@ -81,7 +81,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: "saiful",
     name: "MD. SAIFUL ISLAM",
-    designation: "DevOps Lead",
+    designation: "DevOps Team Lead",
     photo: "/assets/team/saif.png",
     photoAlt: "Portrait of saiful",
   },

@@ -64,7 +64,7 @@ export const TESTIMONIALS: Testimonial[] = [
     quote:
       "This team built a complete coaching management system along with a dedicated Android mobile app that modernized our entire workflow. Now, taking attendance takes seconds, parents get real-time updates on their children's presence, and our administrative staff can manage batches and student records effortlessly. It has brought transparency, speed, and trust to our institution.",
     highlight: "It has brought transparency, speed, and trust to our institution",
-    name: "S M Razu",
+    name: "Md. Bablu",
     role: "Director",
     company: "Udvob Academic Care",
     photo: "/images/testimonials/udvob-1.png",
@@ -77,7 +77,7 @@ export const TESTIMONIALS: Testimonial[] = [
     highlight: "saved our HR team massive amounts of manual work",
     name: "Robiul Mirza",
     role: "Managing Director",
-    company: "OneBrand",
+    company: "One Brand",
     photo: "/images/testimonials/OneBrand.png",
     photoAlt: "Portrait of One Brand",
   },

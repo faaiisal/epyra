@@ -4,9 +4,8 @@ import { FOOTER_COLUMNS } from "@/data/footer";
 import { Logo } from "./Logo";
 
 const SOCIALS = [
-  { label: "LinkedIn", href: "https://www.linkedin.com" },
-  { label: "Instagram", href: "https://www.instagram.com" },
-  { label: "GitHub", href: "https://github.com" },
+  { label: "Facebook", href: "https://www.facebook.com/eduhubbdl" },
+  { label: "Instagram", href: "https://www.instagram.com/edutechbdltd" },
 ];
 
 /**

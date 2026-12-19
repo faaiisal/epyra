@@ -17,27 +17,35 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
   {
     heading: "Recent work",
     links: [
-      { label: "Northwind Analytics", href: "/#work" },
-      { label: "Atlas Health", href: "/#work" },
-      { label: "Ledgerline", href: "/#work" },
-      { label: "Studio Forma", href: "/#work" },
+      { label: "Brahmaputra Mart", href: "/#work" },
+      { label: "Kadambari Exclusive", href: "/#work" },
+      { label: "Technet Cloud", href: "/#work" },
+      { label: "Repair Suite", href: "/#work" },
       { label: "All projects", href: "/#work" },
     ],
   },
   {
     heading: "Contact",
     links: [
-      { label: "hello@logicunite.studio", href: "mailto:hello@logicunite.studio" },
+      { label: "contact@logicunitebd.com", href: "mailto:contact@logicunitebd.com" },
       { label: "Start a project", href: "/#contact" },
       { label: "Book a call", href: "/#contact" },
     ],
   },
   {
-    heading: "Legal",
+    heading: "Products",
     links: [
-      { label: "Terms of service", href: "/#legal" },
-      { label: "Privacy policy", href: "/#legal" },
-      { label: "Cookie settings", href: "/#legal" },
+      { label: "CardMaker BD", href: "/#products" },
+      { label: "EduHub OS", href: "/#products" },
+      { label: "All products", href: "/#products" },
     ],
   },
+  // {
+  //   heading: "Legal",
+  //   links: [
+  //     { label: "Terms of service", href: "/#legal" },
+  //     { label: "Privacy policy", href: "/#legal" },
+  //     { label: "Cookie settings", href: "/#legal" },
+  //   ],
+  // },
 ];
