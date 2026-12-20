@@ -1,17 +1,14 @@
 "use server";
 
-import { CONTACT_SERVICES } from "@/data/contact";
+import nodemailer from "nodemailer";
+
+import { CONTACT, CONTACT_SERVICES } from "@/data/contact";
+
+/** Destination inbox for contact form enquiries. */
+const CONTACT_RECIPIENT_EMAIL = CONTACT.email;
 
 /**
- * Contact form action — server-side validation only.
- *
- * IMPORTANT: a successful result means the submission is VALID. No email
- * is sent and nothing is stored. To deliver enquiries later, wire a
- * provider (e.g. Resend) inside the success branch below:
- *
- *   await resend.emails.send({ from: ..., to: ..., replyTo: email, ... })
- *
- * and only return `status: "success"` after that call resolves.
+ * Contact form action — validates fields and sends the enquiry via SMTP.
  */
 export interface ContactFormState {
   status: "idle" | "error" | "success";
@@ -52,6 +49,49 @@ export async function submitContactForm(
     return { status: "error", errors, values };
   }
 
-  // TODO(resend): send the enquiry here, then return success only after delivery.
-  return { status: "success", values };
+  const host = process.env.SMTP_HOST;
+  const user = process.env.SMTP_USER;
+  const pass = process.env.SMTP_PASS;
+
+  if (!host || !user || !pass) {
+    console.error("Missing SMTP configuration in environment variables.");
+    return {
+      status: "error",
+      errors: { form: "Email service is not configured yet. Please try again later." },
+      values,
+    };
+  }
+
+  try {
+    const port = Number(process.env.SMTP_PORT ?? 465);
+    const transporter = nodemailer.createTransport({
+      host,
+      port,
+      secure: process.env.SMTP_SECURE !== "false",
+      auth: { user, pass },
+    });
+
+    await transporter.sendMail({
+      from: process.env.SMTP_FROM || user,
+      to: CONTACT_RECIPIENT_EMAIL,
+      replyTo: values.email,
+      subject: `[LogicUnitBD] New enquiry (${values.service}) from ${values.name}`,
+      text: [
+        `Name: ${values.name}`,
+        `Email: ${values.email}`,
+        `Service: ${values.service}`,
+        "",
+        values.message,
+      ].join("\n"),
+    });
+
+    return { status: "success", values };
+  } catch (err) {
+    console.error("Failed to send contact enquiry email:", err);
+    return {
+      status: "error",
+      errors: { form: "Could not send your message right now. Please try again later." },
+      values,
+    };
+  }
 }

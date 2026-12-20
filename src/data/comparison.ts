@@ -14,8 +14,8 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
   {
     label: "Investment",
     cells: [
-      "Engagements from $10,000 — one partner, no overhead",
-      "$150K+ a year in salary, benefits and equipment",
+      "Engagements from $1000 — one partner, no overhead",
+      "$15K+ a year in salary, benefits and equipment",
       "Lower rates, but rework quietly adds up",
     ],
   },
@@ -70,7 +70,7 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
   {
     label: "Risk level",
     cells: [
-      "Start with a trial week — no long-term lock-in",
+      "Start with a trial month — no long-term lock-in",
       "A difficult hire to reverse",
       "Quality is a gamble",
     ],

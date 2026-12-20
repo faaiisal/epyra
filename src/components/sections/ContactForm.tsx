@@ -78,15 +78,15 @@ export function ContactForm() {
         className="flex flex-col items-start gap-[16px] rounded-[6px] border border-border bg-background p-[24px]"
       >
         <CheckCircle2 aria-hidden="true" className="text-success size-[28px]" />
-        <p className="text-[17px] leading-[24px] font-bold">Thanks — your details check out.</p>
-        <p className="text-muted-foreground text-[15px] leading-[1.55]">
+        <p className="text-[17px] leading-[24px] font-bold">Thanks — your details has been received. We will get back to you soon. </p>
+        {/* <p className="text-muted-foreground text-[15px] leading-[1.55]">
           This form currently validates your enquiry but does not send email yet, so nothing
           has been delivered. To reach us right now, write to{" "}
           <a href={`mailto:${CONTACT.email}`} className="text-foreground font-semibold underline underline-offset-4">
             {CONTACT.email}
           </a>
           .
-        </p>
+        </p> */}
       </div>
     );
   }

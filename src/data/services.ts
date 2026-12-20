@@ -45,7 +45,7 @@ export const SERVICES: Service[] = [
     title: "Full-stack product engineering",
     description:
       "From approved designs to production. Pixel-perfect implementation, clean backend integration and code written by senior engineers — no shortcuts, just obsessive attention to detail.",
-    tags: ["Next.js", "TypeScript", "Node.js", "React Native", "Supabase", "Nest.js", "Swift", "Electron.js", "Redis", "PostgreSQL"],
+    tags: ["Laravel", "Next.js", "React.js", "Nest.js", "Flutter", "Electron.js", "Redis", "MySQL" ,"PostgreSQL"],
     illustration: "engineering",
     span: 2,
   },
@@ -54,7 +54,7 @@ export const SERVICES: Service[] = [
     title: "Landing pages",
     description:
       "High-converting landing pages with custom visuals, motion and interaction, built for SaaS and tech products — pages that stop the scroll and turn traffic into signups and booked demos.",
-    tags: ["Figma", "Framer", "Webflow", "Next.js", "Sanity", "Rive", "After Effects", "Lottie", "Marketing pages", "Waitlist pages", "Product pages"],
+    tags: ["Figma", "Framer", "Webflow", "Next.js", "Sanity", "Rive", "After Effects", "Lottie", "Marketing pages", "Waitlist pages", "Product pages", "SaaS websites"],
     illustration: "landing",
     span: 3,
   },
@@ -63,7 +63,7 @@ export const SERVICES: Service[] = [
     title: "Full websites",
     description:
       "Custom websites in Framer, Webflow or Next.js — whichever fits the product. Every animation, visual and line of code built from scratch for your brand. No templates, no shortcuts.",
-    tags: ["Figma", "Framer", "Webflow", "Next.js", "Sanity", "Rive", "After Effects", "Lottie", "Marketing websites", "CMS websites"],
+    tags: ["Figma", "Framer", "Webflow", "Next.js", "Sanity", "After Effects", "Lottie", "Marketing websites", "CMS websites", "Ecommerce websites", "REST API"],
     illustration: "websites",
     span: 3,
   },

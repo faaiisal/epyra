@@ -21,6 +21,20 @@ export const PROJECTS_INTRO = {
 
 export const PROJECTS: Project[] = [
   {
+    slug: "brahmaputra-mart",
+    title: "Brahmaputra Mart",
+    lead: "Your daily shopping, one marketplace.",
+    body: [
+      "Fresh fish, smartwatches, beauty essentials, smartphones, and household staples — Brahmaputra Mart brings every category of daily retail into one cart so you shop faster and deliver sooner.",
+      "Multi-vendor seller onboarding, flash sale engines, and a unified seller panel let merchants list, manage inventory, and track orders without engineering tickets. A lightweight admin dashboard handles tenant plans, delivery zones, and multi-language storefronts end to end.",
+      "Launched in Dhaka with nationwide delivery coverage and built to scale across 64 districts as Bangladesh's e-commerce market grows toward $9.8 billion by 2028." 
+    ],
+    categories: ["E-commerce", "Multi Vendor"],
+    capabilities: ["SAAS", "Payment Gateway", "Real-Time Tracking", "Mobile App"],
+    image: "/assets/project/brahmaputra-1.png",
+    imageAlt: "Brahmaputra Mart interface preview",
+  },
+  {
     slug: "repairsuite",
     title: "Repair Suite",
     lead: "Run your entire repair business from one place.",
@@ -36,6 +50,20 @@ export const PROJECTS: Project[] = [
 
   },
   {
+    slug: "kadambari-exclusive",
+    title: "Kadambari Exclusive",
+    lead: "Wear a story, not just a garment.",
+    body: [
+      "Hand-painted saris, kurtis, and artisan pieces — each one drawn from Bengal's birds, flowers, and folk motifs. Kadambari Exclusive brings the full collection under one roof so you find your drape faster and feel the craft sooner.",
+      "Small-batch production, nature-derived pigments, and a curated edit across women's wear, menswear, and home décor. A lightweight storefront lets the team launch collections, manage inventory, and serve multi-city delivery without engineering tickets.",
+      "Launched with 62,000+ community followers and scaled in anticipation of 10× growth across South Asia.",
+    ],
+    categories: ["E-commerce","Fashion", "Artisan"],
+    capabilities: ["Product UI/UX", "Product Eng", "Design System", "Landing Page"],
+    image: "/assets/project/kadambari-2.png",
+    imageAlt: "Kadambari Exclusive interface preview",
+  },  
+  {
     slug: "claud-hosting",
     title: "Technet Cloud",
     lead: "Host your ideas. Build. Deploy. Manage together.",
@@ -48,33 +76,5 @@ export const PROJECTS: Project[] = [
     capabilities: ["Product UI/UX", "Product Eng", "Accessibility"],
     image: "/assets/project/project-img-02.webp",
     imageAlt: "Technetcloud interface preview",
-  },
-  {
-    slug: "vision-labs",
-    title: "Reignite Labs",
-    lead: "Your Vision Engineered to Perfection",
-    body: [
-      "Reignite Labs transforms ideas into scalable software solutions, specializing in cutting-edge technologies across a broad spectrum of industries.",
-      "Bank integrations stream balances in near real time; approval chains and document vaults keep every action traceable.",
-      "Now processes over $500M in annual volume for mid-market finance teams.",
-    ],
-    categories: ["Reignite Labs", "B2B"],
-    capabilities: ["Product UI/UX", "Product Eng", "Motion", "Landing Page"],
-    image: "/assets/project/project-img-03.webp",
-    imageAlt: "Reignite Labs interface preview",
-  },
-  {
-    slug: "studio-forma",
-    title: "Studio Space",
-    lead: "Industrial Lofts Built for Creative Production.",
-    body: [
-      "North-facing windows, 18ft clear height, and STC 55+ isolation for flawless production.",
-      "Curated soundstages, cycloramas, and daylight lofts verified for electrical Camlock specs and acoustics.",
-      "How Booking Works From discovery to call sheet in four deliberate steps.",
-    ],
-    categories: ["Creative", "B2C"],
-    capabilities: ["Branding", "Landing Page", "Motion"],
-    image: "/assets/project/project-img-04.webp",
-    imageAlt: "Studio Space interface preview",
   },
 ];
