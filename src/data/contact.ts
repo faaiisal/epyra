@@ -15,8 +15,8 @@ export const CONTACT = {
   addressLines: ["Dhaka", "Bangladesh"],
   formTitle: "Tell us a little about it.",
   privacyNote: "We'll use these details to respond to your enquiry.",
-  // privacyLinkLabel: "privacy notice.",
-  // privacyHref: "/#legal",
+  privacyLinkLabel: "privacy notice.",
+  privacyHref: "/#legal",
 } as const;
 
 export const CONTACT_SERVICES = [
