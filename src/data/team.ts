@@ -13,6 +13,10 @@ export interface TeamMember {
   /** Self-hosted portrait under public/assets/team/. */
   photo: string;
   photoAlt: string;
+  /** Zoom (>1) to normalise subject distance across mixed source photos. */
+  photoScale?: number;
+  /** Focal point for object-position, e.g. "50% 15%". */
+  photoPosition?: string;
   socials?: TeamMemberSocial[];
 }
 
@@ -28,6 +32,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
     designation: "Chief Executive Officer",
     photo: "/assets/team/shoykat.png",
     photoAlt: "Portrait of shoykat",
+    photoScale: 1,
+    photoPosition: "50% 6%",
   },
   {
     id: "munna",
@@ -35,6 +41,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
     designation: "Chief Marketing Officer",
     photo: "/assets/team/mrm.png",
     photoAlt: "Portrait of munna",
+    photoScale: 1.5,
+    photoPosition: "50% 8%",
   },
   {
     id: "tushar",
@@ -42,6 +50,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
     designation: "Chief Technical Officer",
     photo: "/assets/team/Tushar.png",
     photoAlt: "Portrait of Tushar",
+    photoScale: 2.7,
+    photoPosition: "50% 14%",
   },
   {
     id: "faisal",
@@ -49,6 +59,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
     designation: "Frontend Team Lead",
     photo: "/assets/team/Faisal.png",
     photoAlt: "Portrait of Faisal",
+    photoScale: 1,
+    photoPosition: "50% 6%",
   },
   {
     id: "monir",
@@ -56,6 +68,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
     designation: "Backend Team Lead",
     photo: "/assets/team/monir.png",
     photoAlt: "Portrait of Monir",
+    photoScale: 2,
+    photoPosition: "50% 14%",
   },
   {
     id: "rahad",
@@ -63,6 +77,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
     designation: "Creative Team Lead",
     photo: "/assets/team/rahad.png",
     photoAlt: "Portrait of Rahad",
+    photoScale: 1,
+    photoPosition: "50% 6%",
   },
   {
     id: "ismail",
@@ -70,6 +86,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
     designation: "Mobile App Development Lead",
     photo: "/assets/team/ismail.png",
     photoAlt: "Portrait of ismail",
+    photoScale: 1.5,
+    photoPosition: "44% 20%",
   },
   {
     id: "sadik",
@@ -77,6 +95,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
     designation: "SQA Automation Lead",
     photo: "/assets/team/sadik.png",
     photoAlt: "Portrait of sadik",
+    photoScale: 1.2,
+    photoPosition: "50% 16%",
   },
   {
     id: "saiful",
@@ -84,6 +104,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
     designation: "DevOps Team Lead",
     photo: "/assets/team/saif.png",
     photoAlt: "Portrait of saiful",
+    photoScale: 1.05,
+    photoPosition: "50% 10%",
   },
 
 ];
