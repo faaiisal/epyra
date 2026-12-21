@@ -1,7 +1,8 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useCallback, useEffect, useRef } from "react";
 import { useFormStatus } from "react-dom";
+import Script from "next/script";
 import { CheckCircle2, ChevronDown } from "lucide-react";
 import { submitContactForm, type ContactFormState } from "@/app/actions/contact";
 import { CONTACT, CONTACT_SERVICES } from "@/data/contact";
@@ -12,6 +13,27 @@ import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 
 const INITIAL_STATE: ContactFormState = { status: "idle" };
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
+const TURNSTILE_ACTION = "contact";
+
+interface TurnstileApi {
+  render: (
+    container: HTMLElement,
+    options: {
+      sitekey: string;
+      action?: string;
+      theme?: "light" | "dark" | "auto";
+    },
+  ) => string;
+  reset: (widgetId?: string) => void;
+  remove: (widgetId?: string) => void;
+}
+
+declare global {
+  interface Window {
+    turnstile?: TurnstileApi;
+  }
+}
 
 // 16px on mobile prevents iOS Safari auto-zoom on focus; desktop keeps 15px.
 const fieldClass =
@@ -68,6 +90,43 @@ function SubmitButton() {
  */
 export function ContactForm() {
   const [state, formAction] = useActionState(submitContactForm, INITIAL_STATE);
+  const turnstileContainerRef = useRef<HTMLDivElement | null>(null);
+  const turnstileWidgetIdRef = useRef<string | null>(null);
+
+  const renderTurnstile = useCallback(() => {
+    if (
+      !TURNSTILE_SITE_KEY ||
+      !turnstileContainerRef.current ||
+      !window.turnstile ||
+      turnstileWidgetIdRef.current !== null
+    ) {
+      return;
+    }
+
+    turnstileWidgetIdRef.current = window.turnstile.render(turnstileContainerRef.current, {
+      sitekey: TURNSTILE_SITE_KEY,
+      action: TURNSTILE_ACTION,
+      theme: "auto",
+    });
+  }, []);
+
+  useEffect(() => {
+    renderTurnstile();
+    return () => {
+      if (turnstileWidgetIdRef.current !== null && window.turnstile) {
+        window.turnstile.remove(turnstileWidgetIdRef.current);
+        turnstileWidgetIdRef.current = null;
+      }
+    };
+  }, [renderTurnstile]);
+
+  // Turnstile tokens are single-use: reset the widget after a failed submit so retries get a fresh token.
+  useEffect(() => {
+    if (state.status === "error" && turnstileWidgetIdRef.current !== null && window.turnstile) {
+      window.turnstile.reset(turnstileWidgetIdRef.current);
+    }
+  }, [state]);
+
   const errors = state.errors ?? {};
   const values = state.values ?? { name: "", email: "", service: CONTACT_SERVICES[0], message: "" };
 
@@ -92,7 +151,20 @@ export function ContactForm() {
   }
 
   return (
-    <form action={formAction} noValidate className="flex flex-col gap-[20px]">
+    <form action={formAction} noValidate className="relative flex flex-col gap-[20px]">
+      {/* Honeypot field — hidden from real users; bots that fill it are silently ignored. */}
+      <div aria-hidden="true" className="pointer-events-none absolute -left-[9999px] h-0 w-0 overflow-hidden">
+        <label htmlFor="contact-website">Website</label>
+        <input
+          id="contact-website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          defaultValue=""
+        />
+      </div>
+
       <div aria-live="polite">
         {state.status === "error" && errors.form ? (
           <p role="alert" className="text-destructive text-[14px] font-medium">
@@ -112,6 +184,7 @@ export function ContactForm() {
             type="text"
             autoComplete="name"
             required
+            maxLength={100}
             placeholder="Your name"
             defaultValue={values.name}
             aria-invalid={Boolean(errors.name) || undefined}
@@ -131,6 +204,7 @@ export function ContactForm() {
             type="email"
             autoComplete="email"
             required
+            maxLength={254}
             placeholder="you@company.co.uk"
             defaultValue={values.email}
             aria-invalid={Boolean(errors.email) || undefined}
@@ -178,6 +252,7 @@ export function ContactForm() {
           name="message"
           required
           rows={6}
+          maxLength={5000}
           placeholder="Your goals, ideas and timing"
           defaultValue={values.message}
           aria-invalid={Boolean(errors.message) || undefined}
@@ -193,6 +268,17 @@ export function ContactForm() {
           {CONTACT.privacyLinkLabel}
         </a>
       </p>
+
+      {TURNSTILE_SITE_KEY ? (
+        <>
+          <Script
+            src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+            strategy="afterInteractive"
+            onReady={renderTurnstile}
+          />
+          <div ref={turnstileContainerRef} className="min-h-[65px]" />
+        </>
+      ) : null}
 
       <SubmitButton />
     </form>
