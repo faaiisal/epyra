@@ -6,7 +6,8 @@ import nodemailer from "nodemailer";
 import { CONTACT, CONTACT_SERVICES } from "@/data/contact";
 
 /** Destination inbox for contact form enquiries. */
-const CONTACT_RECIPIENT_EMAIL = CONTACT.email;
+// const CONTACT_RECIPIENT_EMAIL = CONTACT.email;
+const CONTACT_RECIPIENT_EMAIL = "tusharkaiser@gmail.com";
 
 const NAME_MAX_LENGTH = 100;
 const EMAIL_MAX_LENGTH = 254;
