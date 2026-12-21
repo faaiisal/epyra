@@ -11,12 +11,26 @@ import { cn } from "@/lib/utils";
 export function TeamCard({ member }: { member: TeamMember }) {
   return (
     <article className="group relative aspect-[4/5] w-full overflow-hidden rounded-[24px] bg-muted">
-      <Image
-        src={member.photo}
-        alt={member.photoAlt}
-        fill
-        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
-        className="object-cover object-top transition-transform duration-500 ease-power3-in-out group-hover:scale-[1.03] motion-reduce:transform-none"
+      {/* B&W treatment matching Project/Product cards; per-member zoom
+          (photoScale around photoPosition) equalises face size across
+          mixed source framings. Outer wrapper carries the hover zoom. */}
+      <div className="absolute inset-0 transition-transform duration-500 ease-power3-in-out group-hover:scale-[1.03] motion-reduce:transform-none">
+        <Image
+          src={member.photo}
+          alt={member.photoAlt}
+          fill
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
+          className="object-cover grayscale"
+          style={{
+            objectPosition: member.photoPosition ?? "50% 8%",
+            transform: `scale(${member.photoScale ?? 1})`,
+            transformOrigin: member.photoPosition ?? "50% 8%",
+          }}
+        />
+      </div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent"
       />
 
       <div
