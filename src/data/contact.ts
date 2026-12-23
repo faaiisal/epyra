@@ -10,7 +10,7 @@ export const CONTACT = {
   description:
     "A new product, an existing system or a stubborn everyday workflow — tell us the problem and who it affects, and we'll come back with a point of view.",
   /** TODO: replace with the real contact email. */
-  email: "contact@logicunitebd.com",
+  email: "info@logicunitebd.com",
   /** TODO: replace with the real office address lines. */
   addressLines: ["Dhaka", "Bangladesh"],
   formTitle: "Tell us a little about it.",

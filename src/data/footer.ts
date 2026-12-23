@@ -27,7 +27,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
   {
     heading: "Contact",
     links: [
-      { label: "contact@logicunitebd.com", href: "mailto:contact@logicunitebd.com" },
+      { label: "info@logicunitebd.com", href: "mailto:info@logicunitebd.com" },
       { label: "Start a project", href: "/#contact" },
       { label: "Book a call", href: "/#contact" },
     ],
